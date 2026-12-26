@@ -280,3 +280,266 @@ form .row{
     height: 15rem;
     width: 50vh;
 }
+
+@media (max-width: 991.98px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 100%;
+        padding-right: 1.25rem;
+        padding-left: 1.25rem;
+    }
+
+    .category-heading {
+        width: min(15.5rem, 100%);
+        margin-top: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .category-heading h1 {
+        font-size: 1.65rem;
+    }
+
+    .row {
+        --bs-gutter-x: 1.25rem;
+    }
+
+    .card-img-top,
+    .show-img {
+        height: clamp(14rem, 48vw, 20rem) !important;
+    }
+
+    .card-link,
+    .row.row-cols-md-2 > .card-link,
+    .row.row-cols-lg-3 > .card-link {
+        width: 50%;
+        padding-right: 0.625rem;
+        padding-left: 0.625rem;
+    }
+
+    .empty-listings {
+        width: calc(100% - 1.25rem);
+        margin: 1.5rem auto 3rem;
+    }
+
+    .show-btns,
+    .show-btns.col-6.offset-2 {
+        width: auto;
+        margin-left: 1.25rem;
+        margin-right: 1.25rem;
+    }
+
+    .row > .col-8.offset-2,
+    .row > .card.col-md-8.offset-2,
+    .row > .card.col-sm-9.offset-2,
+    .row > .card.col-9.offset-2 {
+        width: calc(100% - 2.5rem);
+        margin-right: 1.25rem;
+        margin-left: 1.25rem;
+    }
+
+    .map-main,
+    #map {
+        width: 100%;
+    }
+
+    #map {
+        height: clamp(18rem, 55vw, 25rem);
+    }
+
+    .image_preview {
+        width: min(100%, 30rem);
+        max-width: 100%;
+        height: auto;
+        max-height: 18rem;
+        object-fit: cover;
+        border-radius: 0.75rem;
+    }
+
+    form div,
+    form .row {
+        margin-top: 1rem;
+    }
+
+    .f-info {
+        height: auto;
+        min-height: 9.5rem;
+        padding: 1.25rem 0;
+        row-gap: 0.75rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .container {
+        padding-right: 1rem;
+        padding-left: 1rem;
+    }
+
+    .card-link,
+    .row.row-cols-md-2 > .card-link,
+    .row.row-cols-lg-3 > .card-link {
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .card {
+        margin-bottom: 1.5rem;
+    }
+
+    .card-img-top,
+    .show-img {
+        height: clamp(13.5rem, 68vw, 20rem) !important;
+    }
+
+    .card-body {
+        padding: 0.25rem 0 0 !important;
+    }
+
+    .category-heading {
+        margin-top: 1rem;
+    }
+
+    .category-heading h1 {
+        font-size: 1.45rem;
+    }
+
+    .empty-listings {
+        padding: 2.25rem 1.25rem;
+        border-radius: 1rem;
+    }
+
+    .row > .col-8.offset-2,
+    .row > .card.col-md-8.offset-2,
+    .row > .card.col-sm-9.offset-2,
+    .row > .card.col-9.offset-2 {
+        width: calc(100% - 2rem);
+        margin-right: 1rem;
+        margin-left: 1rem;
+    }
+
+    .show-btns,
+    .show-btns.col-6.offset-2 {
+        width: calc(100% - 2rem);
+        margin-left: 1rem;
+        margin-right: 1rem;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .show-btns form {
+        flex: 1 1 8rem;
+    }
+
+    .show-btns form button {
+        width: 100%;
+        margin: 0;
+    }
+
+    .row > .col-8.offset-2 h2 {
+        font-size: 1.6rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .card[style*="width: 18rem"] {
+        width: 100% !important;
+    }
+
+    .starability-grow {
+        max-width: 100%;
+    }
+
+    .tax-toggle {
+        min-height: 3.25rem;
+        width: 100%;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+    }
+
+    .f-info {
+        min-height: 10.5rem;
+        text-align: center;
+    }
+
+    .f-info-links,
+    .f-info-brand,
+    .f-info-socials {
+        flex-wrap: wrap;
+    }
+
+    .f-info-links a {
+        margin: 0.15rem 0.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .container {
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    .card-link,
+    .row.row-cols-md-2 > .card-link,
+    .row.row-cols-lg-3 > .card-link {
+        display: block;
+        width: 100%;
+        padding-right: 0.75rem;
+        padding-left: 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    .row {
+        --bs-gutter-x: 0;
+    }
+
+    .card-img-top,
+    .show-img {
+        height: 15rem !important;
+    }
+
+    .row > .col-8.offset-2,
+    .row > .card.col-md-8.offset-2,
+    .row > .card.col-sm-9.offset-2,
+    .row > .card.col-9.offset-2 {
+        width: calc(100% - 1.5rem);
+        margin-right: 0.75rem;
+        margin-left: 0.75rem;
+    }
+
+    .show-btns,
+    .show-btns.col-6.offset-2 {
+        width: calc(100% - 1.5rem);
+        margin-right: 0.75rem;
+        margin-left: 0.75rem;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 2.85rem;
+        font-size: 1rem;
+    }
+
+    textarea.form-control {
+        min-height: 7.5rem;
+    }
+
+    .alert {
+        margin-right: 0.25rem;
+        margin-left: 0.25rem;
+    }
+
+    #map {
+        height: 17rem;
+        border-radius: 0.75rem;
+    }
+
+    .empty-listings__button {
+        width: 100%;
+    }
+}
