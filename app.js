@@ -16,9 +16,6 @@ const flash=require('connect-flash');
 const passport = require('passport');
 const LocalStrategy=require('passport-local');
 const User=require('./models/user');
-const dns = require('dns');
-
-dns.setServers(['1.1.1.1', '1.0.0.1']);
 
 const listingsRouter=require('./routes/listings');
 const reviewsRouter=require('./routes/reviews');
@@ -81,8 +78,8 @@ async function connectDB() {
 connectDB();
 
 // Port created for server.
-app.listen(8080,()=>{
-    console.log('Server is running on port 8080');
+app.listen(process.env.PORT || 8080, () => {
+  console.log(`Server is running on port ${process.env.PORT || 8080}`);
 });
 
 // Middleware to store flash messages in local variables
