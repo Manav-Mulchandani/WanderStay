@@ -82,6 +82,11 @@ app.listen(process.env.PORT || 8080, () => {
   console.log(`Server is running on port ${process.env.PORT || 8080}`);
 });
 
+// Root Route
+app.get('/', (req, res) => {
+  res.redirect('/listings');
+});
+
 // Middleware to store flash messages in local variables
 app.use((req,res,next)=>{
   res.locals.success=req.flash('success');
