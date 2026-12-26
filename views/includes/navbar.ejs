@@ -1,0 +1,170 @@
+<style>
+  .btn-search{
+    background-color: #fe424fd0;
+    color: white;
+    border-radius: 50%;
+    height: 3rem;
+    width: 3.5rem;
+    border: none;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+  .btn-search:hover{
+    background-color: #fe424d;
+    color: white;
+  }
+  .btn-search:focus,
+  .btn-search:active,
+  .btn-search:active:focus,
+  .btn-search:focus-visible{
+    background-color: #fe424d;
+    color: white;
+    border: none;
+    box-shadow: 0 0 0 0.25rem rgba(254, 66, 77, 0.25);
+  }
+  .btn-search i{
+    font-size: large;
+    color: white;
+  }
+  .mobile-avatar{
+    display: none;
+  }
+  @media (max-width: 991.98px){
+    .navbar{
+      height: auto;
+      min-height: 5rem;
+    }
+    .mobile-avatar{
+      display: flex !important;
+      margin-left: auto;
+      margin-right: 0.65rem;
+    }
+    .desktop-avatar{
+      display: none !important;
+    }
+    .navbar-collapse{
+      background-color: white;
+      border-radius: 0.5rem;
+      margin-top: 0.5rem;
+      padding: 0.75rem;
+      gap: 0.35rem;
+    }
+    .navbar-collapse > .navbar-nav{
+      width: 100%;
+      margin-left: 0 !important;
+    }
+    .navbar-collapse .nav-link{
+      padding: 0.75rem 0.5rem;
+    }
+    .navbar-collapse form.d-flex{
+      width: 100%;
+    }
+    .navbar-collapse form.d-flex .search{
+      flex: 1;
+      min-width: 0;
+    }
+    .navbar-collapse .btn-search{
+      flex: 0 0 3rem;
+      width: 3rem;
+      height: 3rem;
+      padding: 0;
+    }
+    .navbar-collapse > .navbar-nav:last-child{
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem;
+    }
+    .navbar-collapse > .navbar-nav:last-child .nav-link{
+      margin-right: 0 !important;
+    }
+    .navbar-collapse > .navbar-nav:last-child form{
+      margin: 0;
+    }
+  }
+  @media (max-width: 392px){
+    .navbar{
+      min-height: 4.75rem;
+      padding: 0.75rem 0.5rem;
+    }
+    .navbar-brand i{
+      margin-left: 0 !important;
+    }
+    .navbar-toggler{
+      margin-right: 0.25rem;
+    }
+    .navbar-collapse{
+      border-radius: 0.75rem;
+      margin-top: 0.75rem;
+      padding: 1rem;
+      box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.08);
+    }
+    .navbar-collapse .nav-link{
+      padding: 0.85rem 0.75rem;
+    }
+    .navbar-collapse form.d-flex{
+      gap: 0.65rem;
+      padding: 0.25rem 0.75rem 0.75rem;
+    }
+    .navbar-collapse form.d-flex .search{
+      height: 3rem;
+    }
+    .navbar-collapse > .navbar-nav:last-child{
+      row-gap: 0.75rem;
+      column-gap: 0.5rem;
+      padding: 0.75rem;
+    }
+  }
+</style>
+
+<!-- Navbar created for all routes. -->
+<nav class="navbar navbar-expand-lg border-bottom">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-regular fa-compass fa-spin" style="color: #fe424d; font-size: 2rem; margin-left: 0.5rem;"></i></a>
+    <% if(currUser){ %>
+      <span class="mobile-avatar avatar theme-danger" style="height: 2.75rem; width: 2.75rem; border-radius: 50%; background-color: #9b2830; color: #fe424d; align-items: center; justify-content: center;"><b style="font-size: 1.25rem;"><%= currUser.username.charAt(0).toUpperCase() %></b></span>
+    <% } %>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings"><b>Explore</b></a>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <form class="d-flex" role="search" action="/listings/search" method="post">
+          <input class="form-control me-2 search" type="search" placeholder="Search" aria-label="Search" name="search"/>
+          <button class="btn btn-search" type="submit" aria-label="Search listings">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new" style="margin-right: 1rem; align-self: center;"><b>Become a host</b></a>
+        <% if(!currUser){ %>
+          <form action="/signup" method="get">
+              <button class="btn btn-signup">SignUp</button>
+          </form>
+          <form action="/login" method="get">
+              <button class="btn add-btn">Login</button>
+          </form>
+        <% } %>
+        <% if(currUser){ %>
+          <span class="desktop-avatar avatar theme-danger" style="background-color: #9b2830; color: #fe424d; height: 3rem; width: 3rem; border-radius: 50%; margin-right: 0.7rem; display: flex; align-items: center; justify-content: center;"><b style="font-size: 1.35rem;"><%= currUser.username.charAt(0).toUpperCase() %></b></span>
+          <form action="/logout" method="get" style="align-self: center !important;">
+              <button class="btn btn-signup" style="border-color: white !important; font-size: larger; transform: scaleY(1.1);"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- <script>
+  let searchInp=document.querySelector('.search');
+  let searchBtn=document.querySelector('.btn-search');
+
+  searchBtn.addEventListener('click',()=>{
+      console.log(searchInp.value);
+  })
+</script> -->

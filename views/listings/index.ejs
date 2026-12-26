@@ -1,0 +1,280 @@
+<!-- All Listings page -->
+<%- layout('layouts/boilerplate') %>
+<style>
+    #filters{
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+    }
+    .filter-options{
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    .filter-options .filter{
+        flex: 0 0 auto;
+        min-width: 7.25rem;
+    }
+    .filter{
+        text-align: center;
+        margin-top: 1.5rem;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid transparent;
+        border-radius: 1rem;
+        color: #222;
+        opacity: 0.72;
+        transition: color 180ms ease, background-color 180ms ease,
+                    border-color 180ms ease, transform 180ms ease,
+                    opacity 180ms ease, box-shadow 180ms ease;
+        user-select: none;
+    }
+    .filter:hover,
+    .filter:focus-visible{
+        opacity: 1;
+        cursor: pointer;
+        background-color: #fff5f5;
+        border-color: #ffd8db;
+        transform: translateY(-2px);
+        box-shadow: 0 0.35rem 0.9rem rgba(34, 34, 34, 0.08);
+        outline: none;
+    }
+    .filter i{
+        color: #222;
+        font-size: 1.25rem;
+        transition: color 180ms ease, transform 180ms ease;
+    }
+    .filter.active,
+    .filter.active i{
+        color: #fe424d !important;
+        opacity: 1;
+    }
+    .filter.active{
+        background-color: #fff5f5;
+        border-color: #fe424d;
+        box-shadow: 0 0.35rem 0.9rem rgba(254, 66, 77, 0.12);
+    }
+    .filter.active i{
+        transform: scale(1.08);
+    }
+    .filter p{
+        font-size: 0.8rem;
+        margin: 0.45rem 0 0;
+        font-weight: 600;
+    }
+    .tax-info{
+        display: inline;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        vertical-align: middle;
+        white-space: nowrap;
+        transition: opacity 280ms ease, max-width 280ms ease,
+                    transform 280ms ease;
+        transform: translateX(-0.25rem);
+    }
+    .tax-info.visible{
+        max-width: 8rem;
+        opacity: 1;
+        transform: translateX(0);
+    }
+    .tax-toggle{
+        border: 1px solid lightgrey;
+        border-radius: 1rem;
+        display: flex;
+        align-items: center;
+        align-self: center;
+        padding: 1rem;
+        height: 3.5rem;
+        margin-left: 2rem;
+        margin-right: 3rem;
+        background-color: white;
+        flex: 0 0 auto;
+        transition: border-color 220ms ease, box-shadow 220ms ease,
+                    transform 220ms ease, background-color 220ms ease;
+    }
+    .tax-toggle:hover{
+        border: 1px solid #fe424d;
+        box-shadow: 0 0.5rem 1rem rgba(254, 66, 77, 0.12);
+        background-color: white;
+        transform: translateY(-2px);
+    }
+    .tax-toggle .form-check-label{
+        cursor: pointer;
+        transition: color 220ms ease;
+    }
+    .tax-toggle:hover .form-check-label{
+        color: #fe424d;
+    }
+    .tax-toggle .form-check-input {
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fe424d'/%3e%3c/svg%3e");
+        border-color: gray;
+        cursor: pointer;
+        transition: background-color 220ms ease, border-color 220ms ease,
+                    box-shadow 220ms ease;
+    }
+
+    .tax-toggle .form-check-input:checked {
+        --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23ffffff'/%3e%3c/svg%3e");
+        background-color: #fe424d !important;
+        border-color: black !important;
+    }
+
+    @media (max-width: 767.98px) {
+        #filters {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .filter-options {
+            width: 100%;
+        }
+
+        .tax-toggle {
+            align-self: center;
+            margin: 1rem 0 0;
+        }
+    }
+</style>
+
+<body style="background-color: rgba(246, 246, 246, 0.871);">
+    <div id="filters">
+        <div class="filter-options">
+            <div class="filter" role="button" tabindex="0" aria-label="All listings">
+                <div><i class="fa-solid fa-border-all"></i></div>
+                <p>All</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Trending listings">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Room listings">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Iconic city listings">
+                <div><i class="fa-solid fa-city"></i></div>
+                <p>Iconic Cities</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Mountain listings">
+                <div><i class="fa-solid fa-mountain"></i></div>
+                <p>Mountains</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Castle listings">
+                <div><i class="fa-brands fa-fort-awesome"></i></div>
+                <p>Castles</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Amazing pool listings">
+                <div><i class="fa-solid fa-person-swimming"></i></div>
+                <p>Amazing Pools</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Camping listings">
+                <div><i class="fa-solid fa-campground"></i></div>
+                <p>Camping</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Farm listings">
+                <div><i class="fa-solid fa-wheat-awn"></i></div>
+                <p>Farms</p>
+            </div>
+            <div class="filter" role="button" tabindex="0" aria-label="Arctic listings">
+                <div><i class="fa-solid fa-snowflake"></i></div>
+                <p>Arctic</p>
+            </div>
+        </div>
+        
+
+        <div class="tax-toggle">
+            <div class="form-check-reverse form-switch">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    role="switch"
+                    id="switchMdLabel"
+                >
+                <label class="form-check-label" for="switchMdLabel">
+                    Display total after taxes
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="category-heading">
+        <p class="category-heading__eyebrow">Explore stays</p>
+        <h1><%= category || 'All Listings' %></h1>
+        <span class="category-heading__line"></span>
+    </div>
+    <div class="row row-cols-lg-3 row-cols-md-2 mt-3">
+        <% if(allListings.length===0){ %>
+            <div class="empty-listings">
+                <div class="empty-listings__icon">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <h2>No listings found</h2>
+                <p>Try another search or become the first host in this category.</p>
+                <a href="/listings/new" class="btn empty-listings__button">
+                    Host a listing
+                </a>
+            </div>
+        <% } %>
+        <% for(let listing of allListings) { %>
+            <a href="/listings/<%= listing._id %>" class="card-link">
+                <div class="card">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.image.filename %>">
+                    <div class="card-body" style="background-color: rgba(246, 246, 246, 0.871);">
+                        <p class="card-text">
+                            <b><%= listing.title %></b>
+                            <br>&#8377; <%= listing.price.toLocaleString('en-IN') %> / night
+                            <i class="tax-info">&nbsp;&nbsp;&nbsp;+18% GST</i>
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    </div><br><br><br>
+    
+    <script>
+        let taxSwitch=document.getElementById('switchMdLabel');
+        let taxInfo=document.getElementsByClassName('tax-info');
+        let filters=document.querySelectorAll('.filter');
+        let listings=document.getElementsByClassName('row');
+        
+
+        taxSwitch.addEventListener('click',()=>{
+            for(info of taxInfo){
+                info.classList.toggle('visible');
+            }
+        });
+        filters.forEach(element => {
+            const selectFilter=()=>{
+                const text=element.querySelector('p').innerText.trim();
+                if(text === 'All'){
+                    window.location.href='/listings';
+                } else {
+                    window.location.href=`/listings?category=${encodeURIComponent(text)}`;
+                }
+            };
+
+            element.addEventListener('click',selectFilter);
+            element.addEventListener('keydown',event=>{
+                if(event.key === 'Enter' || event.key === ' '){
+                    event.preventDefault();
+                    selectFilter();
+                }
+            });
+        });
+
+        const selectedCategory=new URLSearchParams(window.location.search).get('category');
+        filters.forEach(element=>{
+            const text=element.querySelector('p').innerText.trim();
+            const isActive=selectedCategory ? text === selectedCategory : text === 'All';
+            element.classList.toggle('active',isActive);
+            element.setAttribute('aria-pressed',isActive.toString());
+        });
+    </script>
+</body>

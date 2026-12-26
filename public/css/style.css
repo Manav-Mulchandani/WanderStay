@@ -1,0 +1,282 @@
+body{
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* To stick the footer on bottom */
+.container{
+    flex: 1;
+}
+
+/* navbar and it's elements */
+.navbar{
+    height: 5rem;
+    position: sticky !important;
+    top: 0;
+    background-color: white;
+    z-index: 1;
+}
+
+.fa-compass{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222222 !important;
+}
+
+/*footer and it's elements*/
+.f-info-links a{
+    text-decoration: none;
+    color: #222222;
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+.f-info-links a:hover{
+    text-decoration: underline;
+}
+
+.f-info-links,.f-info-socials,.f-info-brand{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.f-info-socials i{
+    font-size: 1.4rem;
+    margin-right: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+.f-info{
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* cards */
+.card{
+    border:none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    height: 20rem !important;
+    object-fit: cover !important;
+}
+
+.card-body{
+    padding: 0 !important;
+}
+
+.card-text{
+    font-weight: 400 !important;
+}
+
+.card:hover b{
+    color: #fe424fe6;
+}
+
+.card-link{
+    text-decoration: none;
+}
+
+.card-img-top:hover{
+    opacity: 0.8;
+}
+
+.category-heading {
+    text-align: center;
+    background-color: white;
+    width: 15.5rem;
+    margin: auto;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    padding: 0.5rem;
+    border-radius: 30px;
+    box-shadow: 0 0.65rem 1rem rgba(254, 66, 77, 0.12);
+}
+
+.category-heading__eyebrow {
+    margin-bottom: 0.3rem;
+    color: #fe424d;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.category-heading h1 {
+    margin: 0;
+    color: #222222;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.category-heading__line {
+    display: block;
+    width: 3.5rem;
+    height: 3px;
+    margin: 1rem auto 0;
+    border-radius: 999px;
+    background-color: #fe424d;
+}
+
+.empty-listings {
+    width: min(42rem, 100%);
+    margin: 2.5rem auto 4rem;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 1.25rem;
+    box-shadow: 0 1rem 2.5rem rgba(34, 34, 34, 0.08);
+}
+
+.empty-listings__icon {
+    width: 4.25rem;
+    height: 4.25rem;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: rgba(254, 66, 77, 0.1);
+    color: #fe424d;
+    font-size: 1.75rem;
+}
+
+.empty-listings h2 {
+    margin: 0 0 0.75rem;
+    color: #222;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+}
+
+.empty-listings p {
+    max-width: 28rem;
+    margin: 0 auto 1.5rem;
+    color: #6c757d;
+    line-height: 1.7;
+}
+
+.empty-listings__button {
+    min-width: 10.5rem;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 0.75rem;
+    background-color: #fe424d;
+    color: #fff;
+    font-weight: 700;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.empty-listings__button:hover,
+.empty-listings__button:focus {
+    background-color: #df2f3b;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 1.25rem rgba(254, 66, 77, 0.24);
+}
+
+/*Buttons*/
+.add-btn, .upd-btn, .btn-signup:hover{
+    background-color: #fe424d !important;
+    /* border: none !important; */
+    color: white !important;
+}
+
+.btn-signup{
+    border-color: #fe424d !important;
+    color: #fe424d !important;
+    margin-right: 1rem;
+}
+
+.show-btns{
+    display: flex;
+}
+
+.show-btns button{
+    margin-right: 1rem;
+    border: none !important;
+}
+
+.del-btn:hover{
+    background-color: #dd3843 !important;
+}
+
+/* Form input - focus effect */
+.form-control:focus{
+    box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(254,66,77,.6) !important;
+    border-color: #fe424d !important; 
+}
+
+/* Keep invalid fields stable after the form has been validated */
+.was-validated .form-control:invalid,
+.was-validated .form-control:invalid:focus{
+    border-color: #dc3545 !important;
+    box-shadow: none !important;
+}
+
+/* Show green feedback once a field becomes valid */
+.was-validated .form-control:valid,
+.was-validated .form-control:valid:focus{
+    border-color: #198754 !important;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25) !important;
+}
+
+form div{
+    margin-top: 20px;
+}
+
+form .row{
+    margin-top: 20px;
+}
+
+.alert .bi{
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.2rem;
+}
+
+.alert-success .bi{
+    color: #198754;
+    fill: currentColor;
+}
+
+.alert-danger .bi{
+    color: rgba(254,66,77);
+    fill: currentColor;
+}
+
+.alert-message{
+    min-width: 0;
+}
+
+.alert{
+    margin-top: 1rem;
+}
+
+.map-main{
+    width: 100%;
+}
+
+#map {
+    height: 25rem;
+    width: 100%;
+}
+
+
+.image_preview{
+    height: 15rem;
+    width: 50vh;
+}

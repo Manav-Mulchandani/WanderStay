@@ -1,0 +1,70 @@
+<!-- Edit page -->
+<%- layout('layouts/boilerplate.ejs') %>
+<div class="row">
+    <div class="col-8 offset-2">
+        <body>
+            <h1 class="text-center my-4"><text style="color: #fe424d;">Edit</text> Listing</h1>
+            <form action="/listings/<%= listing._id %>?_method=PATCH" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div>
+                    <b><label for="title" class="form-label">New Title</label></b>
+                    <input type="text" name="title" placeholder="Enter new title" value="<%= listing.title %>" class="form-control" required>
+                    <div class="valid-feedback">Title is valid.</div>
+                    <div class="invalid-feedback">Please enter a valid title.</div>
+                </div>
+                <div>
+                    <b><label for="description" class="form-label">New Description</label></b>
+                    <textarea type="text" name="description" placeholder="Enter new description" class="form-control" required><%= listing.description %></textarea>
+                    <div class="valid-feedback">Description is valid.</div>
+                    <div class="invalid-feedback">Please enter a valid description.</div>
+                </div>
+                <!-- <div>
+                    <b><label for="url" class="form-label">New Image URL</label></b>
+                    <input type="text" name="url" placeholder="Image URL" value="<%= listing.image.url %>" class="form-control" required>
+                    <div class="valid-feedback">Valid URL.</div>
+                    <div class="invalid-feedback">Please enter a valid URL.</div>
+                </div> -->
+                <div>
+                    <p>Original Image</p>
+                    <img src="<%= originalImageUrl %>" alt="currentImage" class="image_preview">
+                </div>
+                <div>
+                    <b><label for="url" class="form-label">Upload New Image</label></b>
+                    <input type="file" name="url" placeholder="Image URL" class="form-control">
+                    <div class="valid-feedback">Valid URL.</div>
+                    <div class="invalid-feedback">Please enter a valid URL.</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <b><label for="price" class="form-label">New Price</label></b>
+                        <input type="number" name="price" placeholder="Price" value="<%= listing.price %>" class="form-control" required>
+                        <div class="valid-feedback">Price is valid.</div>
+                        <div class="invalid-feedback">Please enter a valid price.</div>
+                    </div>
+                    <div class="col-md-8">
+                        <b><label for="location" class="form-label">New Location</label></b>
+                        <input type="text" name="location" placeholder="Location" value="<%= listing.location %>" class="form-control" required>
+                        <div class="valid-feedback">Location is valid.</div>
+                        <div class="invalid-feedback">Please enter a valid location.</div>
+                    </div>
+                </div>
+                <div>
+                    <b><label for="country" class="form-label">New Country</label></b>
+                    <input type="text" name="country" placeholder="Country" value="<%= listing.country %>" class="form-control" required>
+                    <div class="valid-feedback">Country is valid.</div>
+                    <div class="invalid-feedback">Please enter a valid country.</div>
+                </div>
+                <div>
+                    <b><label for="category" class="form-label">New Category</label></b>
+                    <select name="category" id="category" class="form-select">
+                        <option value="" <%= !listing.category ? 'selected' : '' %>>No category</option>
+                        <% const categories=['Trending','Rooms','Iconic Cities','Mountains','Castles','Amazing Pools','Camping','Farms','Arctic']; %>
+                        <% for(let category of categories) { %>
+                            <option value="<%= category %>" <%= listing.category === category ? 'selected' : '' %>><%= category %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <br><button type="submit" class="btn btn-dark upd-btn">Update Listing</button><br><br><br>
+            </form>
+        </body>
+    </div>
+</div>
