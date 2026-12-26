@@ -85,11 +85,6 @@ app.listen(8080,()=>{
     console.log('Server is running on port 8080');
 });
 
-// Root Route
-// app.get('/',(req,res)=>{
-//   res.send('Hi! I am root.');
-// });
-
 // Middleware to store flash messages in local variables
 app.use((req,res,next)=>{
   res.locals.success=req.flash('success');
@@ -97,16 +92,6 @@ app.use((req,res,next)=>{
   res.locals.currUser=req.user;
   next();
 })
-
-// app.get('/demouser',async (req,res)=>{
-//   let fakeUser=new User({
-//     email:'student@gmail.com',
-//     username:'sigma-student'
-//   });
-
-//   let registeredUser=await User.register(fakeUser,'helloworld');
-//   res.send(registeredUser);
-// })
 
 // All listing, review and user routes.
 app.use('/listings',listingsRouter);
