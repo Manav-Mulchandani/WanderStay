@@ -17,8 +17,13 @@
                     <div class="invalid-feedback">Please enter a valid Email.</div>
                 </div>
                 <div>
-                    <b><label for="password" class="form-label">Password</label></b>
-                    <input type="password" name="password" placeholder="Enter your password" class="form-control" required>
+                    <b><label for="password" class="form-label">Create New Password</label></b>
+                    <div class="password-field input-group">
+                        <input type="password" id="password" name="password" placeholder="Enter your password" class="form-control" required>
+                        <button type="button" class="btn btn-outline-secondary password-toggle" aria-label="Show password" aria-pressed="false">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
                     <div class="valid-feedback">Password is valid.</div>
                     <div class="invalid-feedback">Please enter a valid Password.</div>
                 </div>

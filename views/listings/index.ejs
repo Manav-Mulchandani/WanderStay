@@ -21,6 +21,32 @@
         flex: 0 0 auto;
         min-width: 7.25rem;
     }
+    .mobile-listing-search{
+        display: none;
+    }
+    @media (max-width: 991.98px) {
+        .mobile-listing-search{
+            display: flex !important;
+            width: 100%;
+            margin: 1rem 0 0.25rem;
+            gap: 0.65rem;
+        }
+        .mobile-listing-search .search{
+            flex: 1;
+            min-width: 0;
+            height: 3rem;
+        }
+        .mobile-listing-search .btn-search{
+            flex: 0 0 3rem;
+            width: 3rem;
+            height: 3rem;
+        }
+    }
+    @media (min-width: 992px) {
+        .mobile-listing-search{
+            display: none !important;
+        }
+    }
     .filter{
         text-align: center;
         margin-top: 1.5rem;
@@ -143,6 +169,12 @@
 </style>
 
 <body style="background-color: rgba(246, 246, 246, 0.871);">
+    <form class="d-flex mobile-listing-search" role="search" action="/listings/search" method="post">
+        <input class="form-control search" type="search" placeholder="Search listings" aria-label="Search listings" name="search"/>
+        <button class="btn btn-search" type="submit" aria-label="Search listings">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </form>
     <div id="filters">
         <div class="filter-options">
             <div class="filter" role="button" tabindex="0" aria-label="All listings">

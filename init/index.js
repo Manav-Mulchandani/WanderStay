@@ -4,6 +4,23 @@ const mongoose=require('mongoose');
 const mbxGeocoding=require('@mapbox/mapbox-sdk/services/geocoding');
 const initData=require('./data.js');
 const Listing=require('../models/listing.js');
+const User=require('../models/user');
+
+if(process.env.NODE_ENV==='production'){
+  throw new Error('Database seeding is disabled in production.');
+}
+
+if(process.env.ALLOW_DATABASE_RESET!=='true'){
+  throw new Error('Database seeding is disabled. Set ALLOW_DATABASE_RESET=true only for a local development database.');
+}
+
+if(!process.env.MONGO_URI){
+  throw new Error('MONGO_URI is required for database seeding.');
+}
+
+if(!process.env.MAP_TOKEN){
+  throw new Error('MAP_TOKEN is required for database seeding.');
+}
 
 async function connectDB() {
   try {
@@ -17,6 +34,18 @@ async function connectDB() {
 
 const initDB=async ()=>{
   await connectDB();
+
+  let demoOwner=await User.findOne({username:'wanderstay-demo'});
+  if(!demoOwner){
+    demoOwner=await User.register(
+      new User({
+        username:'wanderstay-demo',
+        email:'wanderstay-demo@example.com'
+      }),
+      process.env.DEMO_OWNER_PASSWORD || 'WanderStayDemo123!'
+    );
+  }
+
   await Listing.deleteMany({});
   const geocodingClient=mbxGeocoding({accessToken:process.env.MAP_TOKEN});
 
@@ -32,7 +61,7 @@ const initDB=async ()=>{
 
     return {
       ...obj,
-      owner:'6ab2637f403d66ed5c412b83',
+      owner:demoOwner._id,
       geometry:response.body.features[0].geometry
     };
   }));

@@ -220,6 +220,25 @@ body{
     border-color: #fe424d !important; 
 }
 
+.password-field .form-control:focus{
+    z-index: 3;
+}
+
+.password-toggle{
+    min-width: 3rem;
+    border-color: #dee2e6;
+    color: #666;
+}
+
+.password-toggle:hover,
+.password-toggle:focus,
+.password-toggle:active{
+    border-color: #fe424d !important;
+    background-color: #fff5f5;
+    color: #fe424d !important;
+    box-shadow: none;
+}
+
 /* Keep invalid fields stable after the form has been validated */
 .was-validated .form-control:invalid,
 .was-validated .form-control:invalid:focus{
